@@ -95,7 +95,7 @@ describe("task object validation tests", () => {
         ).toBeDefined();
     });
 
-    it("10a. If an isCompleted value is not specified but the rest of the object is valid, a default of false is provided by validation.", () => {
+    it("10. If an isCompleted value is not specified but the rest of the object is valid, a default of false is provided by validation.", () => {
         const  { value, error } = taskSchema.validate(
             { title: "no isCompleted" },
             { abortEarly: false },
@@ -103,7 +103,7 @@ describe("task object validation tests", () => {
         expect(error).toBeFalsy();
     });
 
-    it("10b. If an isCompleted value is not specified, a default of false is provided by validation.", () => {
+    it("10. If an isCompleted value is not specified, a default of false is provided by validation.", () => {
         const  { value } = taskSchema.validate(
             { title: "no isCompleted" },
             { abortEarly: false },
@@ -111,14 +111,14 @@ describe("task object validation tests", () => {
         expect(value.isCompleted).toBe(false);
     });
 
-    it("11a. If isCompleted in the provided object has the value true, it remains true after validation.", () => {
+    it("11. If isCompleted in the provided object has the value true, it remains true after validation.", () => {
         const { value, error } = taskSchema.validate(
             { title: "Title", isCompleted: true },
         );
         expect(error).toBeFalsy();
     });
 
-    it("11b. If isCompleted has the value true, it remains true after validation.", () => {
+    it("11. If isCompleted has the value true, it remains true after validation.", () => {
         const { value } = taskSchema.validate(
             { title: "Title", isCompleted: true },
         );
@@ -137,7 +137,7 @@ describe("patch task object validation tests", () => {
         expect(error).toBeFalsy();
     });
 
-    it("13a. If no value is provided for isCompleted this remains undefined in the returned value.", () => {
+    it("13. If no value is provided for isCompleted this remains undefined in the returned value.", () => {
         const { error } = patchTaskSchema.validate(
             { priority: "high" },
             { abortEarly: false },
@@ -145,7 +145,7 @@ describe("patch task object validation tests", () => {
         expect(error).toBeFalsy();
     });
 
-    it("13b. If no value is provided for isCompleted, this remains undefined in the returned value.", () => {
+    it("13. If no value is provided for isCompleted, this remains undefined in the returned value.", () => {
         const { value } = patchTaskSchema.validate(
             { priority: "high" },
             { abortEarly: false },

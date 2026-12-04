@@ -124,12 +124,19 @@ describe("patch task object validation tests", () => {
         expect(error).toBeFalsy();
     });
 
-    it("13. If no value is provided for isCompleted this remains undefined in the returned value.", () => {
-        const { value, error } = patchTaskSchema.validate(
+    it("13a. If no value is provided for isCompleted this remains undefined in the returned value.", () => {
+        const { error } = patchTaskSchema.validate(
             { priority: "high" },
             { abortEarly: false },
         );
         expect(error).toBeFalsy();
+    });
+
+    it("13b. If no value is provided for isCompleted, this remains undefined in the returned value.", () => {
+        const { value } = patchTaskSchema.validate(
+            { priority: "high" },
+            { abortEarly: false },
+        );
         expect(value.isCompleted).toBeUndefined();
     });
 

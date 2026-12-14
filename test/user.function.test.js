@@ -26,7 +26,10 @@ describe("register a user and test flow", () => {
       email: "jdeere@example.com",
       password: "Pa$$word20",
     };
+    // before adding recaptcha
     saveRes = await agent.post("/api/users/register").send(newUser);
+    // after adding Recaptcha
+    // saveRes = await agent.post("/api/users/register").set("X-Recaptcha-Test", process.env.RECAPTCHA_BYPASS).send(newUser);
     expect(saveRes.status).toBe(201);
     csrfToken = saveRes.body.csrfToken;
   });

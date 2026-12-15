@@ -1,1 +1,37 @@
-https://node-homework-87.onrender.com
+Deployment URL: https://node-homework-87.onrender.com
+
+Authentication (Required for /api/tasks and /api/analytics)
+
+- POST /api/users/logon -> body: {"email": "<email>", "password": "<password>"}
+  Stores the `jwt` cookie and returns `csrfToken` (pass as `X-CSRF-TOKEN` header on POST/PATCH/DELETE).
+
+Extra Features & Endpoints
+
+1. Task Pagination & Title Search
+
+- GET /api/tasks?page=1&limit=10&find=<keyword>
+  Query params: `page` (default 1), `limit` (default 10, max 100), `find` (case-insensitive title filter).
+
+2. Bulk Task Create & Bulk Delete
+
+- POST /api/tasks/bulk -> header `X-CSRF-TOKEN`, body: {"tasks": [{"title": "Task 1", "isCompleted": false, "priority": "medium"}]}
+
+- DELETE /api/tasks/bulk -> header `X-CSRF-TOKEN`, body: {"ids": [1, 2]}
+
+3. User Analytics & Paginated User Stats
+
+- GET /api/analytics/users?page=1&limit=10
+  Returns paginated users with total task counts and up to 5 incomplete tasks.
+
+- GET /api/analytics/users/:id (e.g., /api/analytics/users/9)
+  Returns taskStats, recentTasks, and weeklyProgress for the given user ID.
+
+4. Ranked Task & User Search
+
+- GET /api/analytics/tasks/search?q=<keyword>&limit=20
+  Query params: `q` (required, min 2 characters; searches task title and user name), `limit` (default 20).
+
+5. Utility Endpoints
+
+- GET /api/time -> returns current server timestamp.
+- POST /api/echo -> echoes back the JSON request body.

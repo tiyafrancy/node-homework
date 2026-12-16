@@ -251,3 +251,36 @@ exports.deleteTask = async (req, res, next) => {
         return next(err);
     }
 };
+
+exports.bulkDelete = async (req, res, next) => {
+    const taskIds = req.body?.ids;
+    if (!Array.isArray(taskIds) || taskIds.length === 0) {
+        return res.status(400).json({ message: "The task IDs passed are not valid." });
+    }
+
+    const parsedIds = taskIds.map((taskId) => parseInt(taskId, 10));
+    if (parsedIds.some((taskId) => !taskId || taskId <= 0)) {
+        return res.status(400).json({ message: "The task IDs passed are not valid." });
+    }
+
+    try {
+        const tasks = await prisma.task.deleteMany({
+            where: {
+                id: {
+                    in: parsedIds,
+                },
+                userId: req.user.id,
+            },
+        });
+
+        return res.status(200).json({
+            message: "Tasks deleted successfully.",
+            deletedCount: tasks.count,
+        });
+    } catch (err) {
+        if (err.code === "P2025") {
+            return res.status(404).json({ message: "Task not found." });
+        }
+        return next(err);
+    }
+};

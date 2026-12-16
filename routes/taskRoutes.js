@@ -3,6 +3,7 @@ const router = express.Router();
 const taskController = require("../controllers/taskController");
 
 router.post("/bulk", taskController.bulkCreate);
+router.delete("/bulk", taskController.bulkDelete);
 router.get("/", taskController.index);
 router.get("/:id", taskController.show);
 router.post("/", taskController.create);
